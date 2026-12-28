@@ -22,7 +22,7 @@ You know less Luxembourgish than you think: German gets in the way, and a plausi
 1. Run `check`. It finds what a program can find. "Clean" does not mean right.
 2. Read the text yourself, sentence by sentence, with [references/rules.md](references/rules.md), for what the program cannot see: meaning, choice of word, order in long sentences, cases with rarer verbs.
 3. Prove every finding before you report it (next section). This holds for the program's findings too: names, foreign words and speech written down cause false alarms.
-4. Report a table: was → now, why in plain words, source.
+4. Report a table: was → now, why in plain words, source. Write in the language the user writes in; the messages of the program are in English, translate them.
 
 ## No correction without a source
 
