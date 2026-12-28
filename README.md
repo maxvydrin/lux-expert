@@ -60,4 +60,4 @@ Open an issue with the sentence and a source: a LOD entry, or the page of a gram
 
 - Words, forms and example sentences: LOD, Lëtzebuerger Online Dictionnaire, by the Zenter fir d'Lëtzebuerger Sprooch, CC0, as of 18 December 2026.
 - Page numbers in `references/rules.md` point to the textbooks "Schwätzt Dir Lëtzebuergesch?" (INLL). No text of these books is included. This project has no connection with INLL or the Zenter fir d'Lëtzebuerger Sprooch.
-- Code: MIT, see [LICENSE](LICENSE).
+- Code: MIT, see [LICENSE](LICENSE). The dictionary data in `data/lod_*.json.gz` stays CC0.
