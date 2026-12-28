@@ -13,6 +13,7 @@ FOUND Wann ech Zäit hunn, ech liesen.
 ## What it does
 
 - **Checks a text** without a model or network: spelling, n-rule, gender, endings, verb forms, cases, word order.
+- **Asks LOD about every phrase:** which preposition does this verb take, which one goes with this noun? If LOD has the word often and never like this, it asks.
 - **Looks up a word:** gender, plural, whether LOD has it.
 - **Proves a correction:** counts the author's wording and yours in 56,000 LOD example sentences. If the author's wording exists, it stays.
 - **Gives the AI rules** for what a program cannot see (levels A1 to B1), each with its source: [references/rules.md](references/rules.md).
@@ -41,6 +42,7 @@ Then ask: "Check this Luxembourgish text: …". To call it by name, type `/lux-e
 
 ```bash
 python3 scripts/lux.py check "De Fudder ass deier."
+python3 scripts/lux.py lod "Ech kontaktéiere mat mengen Aarbechtskolleegen."
 python3 scripts/lux.py word Fudder
 python3 scripts/lux.py proof "Cousinen" "Kosengen"
 python3 scripts/lux.py find "am meeschten"
@@ -58,6 +60,6 @@ Open an issue with the sentence and a source: a LOD entry, or the page of a gram
 
 ## Sources and licence
 
-- Words, forms and example sentences: LOD, Lëtzebuerger Online Dictionnaire, by the Zenter fir d'Lëtzebuerger Sprooch, CC0, as of 18 December 2026.
-- Page numbers in `references/rules.md` point to the textbooks "Schwätzt Dir Lëtzebuergesch?" (INLL). No text of these books is included. This project has no connection with INLL or the Zenter fir d'Lëtzebuerger Sprooch.
+- Words, forms and example sentences: [LOD](https://lod.lu), Lëtzebuerger Online Dictionnaire, by the Zenter fir d'Lëtzebuerger Sprooch, CC0, as of 18 December 2026.
+- Grammar rules: the textbooks ["Schwätzt Dir Lëtzebuergesch?"](https://sdl.inll.lu) (INLL), levels A1, A2 and B1, in our own words, with page numbers in `references/rules.md`. No text of these books is included. This project has no connection with INLL or the Zenter fir d'Lëtzebuerger Sprooch.
 - Code: MIT, see [LICENSE](LICENSE). The dictionary data in `data/lod_*.json.gz` stays CC0.

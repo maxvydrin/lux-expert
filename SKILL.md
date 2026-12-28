@@ -12,6 +12,7 @@ You know less Luxembourgish than you think: German gets in the way, and a plausi
 | Need | Command |
 |---|---|
 | Check a text | `$L check "text"` or `$L check --file f.txt` (one text per line) |
+| How LOD uses each phrase of a text | `$L lod "text"` |
 | Gender, plural, does the word exist | `$L word Fudder` |
 | Is a correction justified? | `$L proof "author's wording" "my wording"` |
 | Look for a pattern | `$L find "am \w+sten"` |
@@ -19,10 +20,20 @@ You know less Luxembourgish than you think: German gets in the way, and a plausi
 
 ## Checking a text
 
-1. Run `check`. It finds what a program can find. "Clean" does not mean right.
+1. Run `check`. It uses two sources for every sentence: the grammar rules, and LOD (each word, and each verb + preposition and preposition + noun, counted in its examples). "Clean" does not mean right.
+   - `FOUND`: a rule is broken. `ASK`: LOD has the word often, but never in this combination. That is a question, not a mistake.
+   - For every `ASK`, and for every phrase you doubt yourself, run `lod`, then `find` or `proof`. Report it only when a source settles it.
 2. Read the text yourself, sentence by sentence, with [references/rules.md](references/rules.md), for what the program cannot see: meaning, choice of word, order in long sentences, cases with rarer verbs.
 3. Prove every finding before you report it (next section). This holds for the program's findings too: names, foreign words and speech written down cause false alarms.
 4. Report a table: was → now, why in plain words, source. Write in the language the user writes in; the messages of the program are in English, translate them.
+
+## Rules and LOD, in balance
+
+- Grammar (order, cases, endings): the rule decides, LOD examples confirm that it covers this sentence.
+- Use of words (gender, plural, which preposition a verb takes, does the word exist): LOD decides, not your memory and not a rule.
+- They disagree: believe neither yet. Read several LOD examples in full; an example that contradicts a rule usually shows its limit. Not settled = "unclear".
+- LOD is large but finite. No example of a free combination ("niewent mengem Haus") says nothing; no example where LOD always has another preposition says a lot.
+- The data is a copy of LOD. For a word that is missing, look at https://lod.lu if you have network access.
 
 ## No correction without a source
 

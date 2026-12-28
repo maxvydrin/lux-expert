@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Luxembourgish expert: checks, facts and proof. No model, no network. Needs python3 and node (18 or newer).
-  lux.py check "text" ["text" ...] | --file f.txt     spelling, n-rule, gender, endings, verb forms, cases, word order; one line of the file = one text
+  lux.py check "text" ["text" ...] | --file f.txt     spelling, n-rule, gender, endings, verb forms, cases, word order, and every phrase against the LOD examples; one line of the file = one text
+  lux.py lod "text"                                   every verb + preposition and preposition + noun of the text, counted in LOD, with an example
   lux.py word Wuert [...]                             what LOD knows: gender, plural, kind of word, where it occurs
   lux.py proof "author's wording" "my wording"        counts both in the LOD examples and in your own books
   lux.py find "regex"                                 lines of LOD examples and of your own books, with the page
@@ -9,7 +10,7 @@
 import glob, gzip, json, os, re, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); DATA = os.path.join(HERE, "..", "data"); BOOKS = os.path.expanduser("~/.cache/lux-expert-books")
 sys.path.insert(0, HERE); sys.dont_write_bytecode = True
-import lb_check as c
+import lb_check as c, lod_use
 
 norm = lambda s: " ".join(s.split()).replace("'", "’")
 
@@ -27,12 +28,34 @@ def findings(texts):
         yield t, [(*k, v) for k, v in out.items()]
 
 
+_USE = None
+def use():
+    global _USE
+    if not _USE:
+        gz = lambda f: json.load(gzip.open(os.path.join(DATA, f), "rt", encoding="utf-8")); ix = c.index()
+        _USE = lod_use.Use(gz("lod_examples.json.gz"), gz("verb_forms.json.gz"), lambda w: {p for f in c.full_forms(w, ix) for p in ix["pos"].get(f, ())})
+    return _USE
+
+
+def questions(t):
+    return [("ask LOD", ph, f"LOD has no example of “{pair}” ({n} examples of the word: {has})") for ask, pair, ph, _, n, has in use().look(t) if ask]
+
+
+def lod(t):
+    L = list(lines())
+    for ask, pair, ph, k, n, has in use().look(t):
+        print(f"{'ASK' if ask else 'ok ' if k else '?  '} {pair} | in the text: {ph} | {k} of {n} LOD examples | LOD has: {has}")
+        rx = re.compile(r"(?<![\w’])" + r"\s+".join(re.escape(x) for x in norm(ph).split()) + r"(?!\w)", re.I); e = next((l for w, l in L if w == "LOD" and rx.search(l)), None)
+        if e: print("      e.g.", e)
+    print("ok = LOD has it, ? = LOD has too little to say, ASK = LOD has the word often and never like this: find the reason before you report it.")
+
+
 def check(texts):
-    n = 0
+    n = q = 0
     for t, out in findings(texts):
-        n += len(out); print(("FOUND " if out else "clean ") + t)
-        for f in out: print("  " + " | ".join(f))
-    print(f"{len(texts)} texts, {n} findings. Clean = the program found nothing; it does not prove that the text is right.")
+        ask = questions(t); n += len(out); q += len(ask); print(("FOUND " if out else "ASK   " if ask else "clean ") + t)
+        for f in out + ask: print("  " + " | ".join(f))
+    print(f"{len(texts)} texts, {n} findings, {q} questions from LOD (not mistakes yet: prove or drop them). Clean = the program found nothing; it does not prove that the text is right.")
 
 
 def lines():
@@ -77,13 +100,16 @@ def selftest():
     spoken = ("n-drop", "n-keep", "spelling")   # these sentences are speech written down: they test grammar, not spelling
     false = [(t, o) for t, o in findings(T["right"]) if any(f[0] not in spoken for f in o)]
     print(f"{len(T['wrong'])} wrong sentences, missed {len(miss)}; {len(T['right'])} right ones, flagged {len(false)}"); [print("  missed", t) for t in miss]; [print("  flagged", *f) for f in false]
-    sys.exit(bool(miss or false))
+    P = T["phrases"]; w = [t for t in P["ask"] if not questions(t)]; r = [t for t in P["fine"] if questions(t)]
+    print(f"{len(P['ask'])} phrases LOD does not use, not noticed {len(w)}; {len(P['fine'])} it does use, asked about {len(r)}", *w, *r)
+    sys.exit(bool(miss or false or w or r))
 
 
 if __name__ == "__main__":
     a = sys.argv[1:]; n = len(a)
     if n >= 3 and a[:2] == ["check", "--file"]: check([l.strip() for l in open(a[2], encoding="utf-8") if l.strip()])
     elif n >= 2 and a[0] == "check" and a[1] != "--file": check(a[1:])
+    elif n >= 2 and a[0] == "lod": lod(" ".join(a[1:]))
     elif n >= 2 and a[0] == "word": word(a[1:])
     elif n == 3 and a[0] == "proof": proof(a[1], a[2])
     elif n == 2 and a[0] == "find": rx = re.compile(a[1]); [print(w, "|", l[:170]) for w, l in [x for x in lines() if rx.search(x[1])][:60]]

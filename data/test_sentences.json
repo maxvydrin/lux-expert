@@ -166,5 +166,23 @@
   "Wann et reent, bleiwe mir doheem.",
   "Ech gi raus, fir an de Bësch spadséieren ze goen.",
   "Ech brauch d'Schlësselen, fir d'Dier opzemaachen."
- ]
+ ],
+ "phrases": {
+  "ask": [
+   "Ech kontaktéiere mat mengen Aarbechtskolleegen.",
+   "Ech ginn op Summer an d'Vakanz.",
+   "Ech schwammen op Wanter."
+  ],
+  "fine": [
+   "Ech denken un d'Vakanz.",
+   "Ech waarden op de Bus.",
+   "Ech interesséiere mech fir Musek.",
+   "Ech fuere mam Bus op d'Aarbecht.",
+   "Ech ginn an d'Schoul.",
+   "Am Summer fuere mir op d'Mier.",
+   "D'Bicher leien um Dësch.",
+   "Ech kommunizéiere mat menger Famill.",
+   "Ech këmmere mech ëm d'Kanner."
+  ]
+ }
 }
